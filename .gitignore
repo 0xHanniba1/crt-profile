@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.env
+
+# Generated GIFs at the project root, but keep examples/
+/profile.gif
+/*.gif
+!examples/*.gif

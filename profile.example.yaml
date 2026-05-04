@@ -1,0 +1,53 @@
+# Source avatar — any image works; high-contrast subjects look best.
+# Path is relative to this YAML file.
+avatar: ./examples/avatar.png
+
+# Where to write the GIF (path relative to this YAML file).
+output: ./profile.gif
+
+# Card content. Title appears in the box header. Fields are pairs of
+# [label, value]. Use an empty label "" to make a continuation row that
+# aligns under the values column.
+card:
+  title: kerwin@github
+  fields:
+    - [Name,      Kerwin]
+    - [Work,      KJ]
+    - [OS,        macOS]
+    - [Agents,    "Claude Code, Codex"]
+    - [Languages, "Python, TypeScript"]
+    - [Skills,    "AI, Automation,"]
+    - ["",        "Knowledge Management"]
+
+# Bottom prompt text (appears below the portrait, with a blinking cursor)
+prompt: "kerwin@mbp:~$ "
+
+# Pixel-dot portrait
+portrait:
+  grid_w:    80      # how many "pixels" wide in the dot grid
+  cell_size: 6       # actual screen pixels per dot
+  invert:    true    # invert grayscale; suits dark subjects on light bg
+  shape:     dots    # "dots" or "squares"
+
+# Animation
+animation:
+  scan_seconds:   4.0    # how long the scan-down phase lasts
+  hold_seconds:   1.5    # full-green hold before next scan
+  scan_dur_ms:    100    # ms per scan frame
+  hold_dur_ms:    500    # ms per hold frame
+  band_sigma:     2.8    # 0 = hard 1px line; larger = softer/thicker band
+  fill_intensity: 12     # green tint left in the trail
+  peak_intensity: 30     # peak brightness of the leading band
+  uniform_stutter: true  # alternate advance/hold each frame for a tick-tock feel
+
+# Colors (RGB)
+colors:
+  background:   [5, 15, 8]
+  green_bright: [140, 255, 140]
+
+# Font
+font:
+  path:        /System/Library/Fonts/Menlo.ttc
+  size:        14
+  line_height: 16
+  char_width:  8
